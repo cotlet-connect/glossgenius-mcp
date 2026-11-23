@@ -1,32 +1,69 @@
-# How to connect GlossGenius to Claude Code, ChatGPT and any AI agent
+# GlossGenius API integration and MCP server: connect GlossGenius to ChatGPT, Claude and any AI agent
 
-**Yes, Claude, ChatGPT and other AI agents can work in your GlossGenius account.** GlossGenius has no official app in the ChatGPT or Claude directories. Cotlet.dev connects your own signed-in GlossGenius account to any AI agent, so you can ask in plain words and the AI books, reschedules and follows up with clients for you.
+GlossGenius API integration and MCP server, unofficial, by Cotlet. Your AI works in your own signed-in GlossGenius account: appointments, clients, payments, deposits and no-show fees, marketing, reports and payroll, on the same screens your login opens. No developer and no GlossGenius API key needed. Cotlet is independent and is not affiliated with GlossGenius.
 
-## What you can ask
+**Does GlossGenius have an API or an MCP server?** GlossGenius has no public API and no Zapier app (glossgenius.com/api and the Zapier app page return 404, checked 23 Nov 2026). Its help center says it has no direct integration with accounting tools such as QuickBooks, and its client export is a CSV with name, email, phone and birthday, without notes. GlossGenius has no MCP server and no ChatGPT or Claude app; its own AI tools (Growth Analyst, Marketer, Reception) work inside GlossGenius.
 
-> Book Maria Lopez for a gel manicure on Thursday at 11 am and send her the confirmation.
+## What salon owners and beauty pros ask their AI to do in GlossGenius
 
-> Who cancelled this week? Offer their open slots to clients who asked for an earlier time.
+| Job | Ask your AI | Make it repeat |
+|---|---|---|
+| Month end for your accountant | "Download this month's sales, card fees, tips and expenses and put them in one spreadsheet for my accountant." | Monthly |
+| Clients who have not rebooked | "List clients who have not rebooked in 60 days, with their last service, and draft a text for each. Send nothing yet." | Weekly |
+| Client list with notes | "Export my full client list with phone, email and the notes on each client to a spreadsheet." | When you need it |
+| Review requests after checkout | "List today's checked-out clients and draft a Google review request with my review link for each." | Daily |
+| No-show fees | "List this week's no-shows and late cancellations with the fee that applies, and draft a message to each client." | Weekly |
+| Fill last-minute openings | "Tomorrow at 2 pm opened up. List waitlist clients who want that service and draft a text to the first one." | When a slot opens |
+| Campaign to the right clients | "Draft a text campaign for clients who booked color in the last 3 months and show me the list first." | Monthly |
+| Commission and booth rent | "Total each stylist's services, product sales and tips last week for payroll and commission." | Weekly |
+| New clients to your CRM | "Add this week's new clients to GoHighLevel with phone, email and first service." | Your own endpoint, called from GoHighLevel or Zapier |
+| Import from Square or Vagaro | "Import the clients and services in this export from Square into GlossGenius. Show me before you save." | Once |
+| Leaving GlossGenius | "Download my clients, appointments, transactions and notes before I move to another app." | Once |
 
-> Move all of my Saturday afternoon appointments to Sunday and let each client know.
+Your AI asks you before it sends, books or changes anything. Payments stay in your hands: Cotlet refuses payments.
 
-> Which clients haven't come back in 60 days? List them with their last service and visit date.
+## Your own GlossGenius API, built with Cotlet
 
-> Show me tomorrow's schedule and any gaps longer than 45 minutes.
+GlossGenius gives you no API and no Zapier app. With Cotlet you build your own: your AI does the job once in your Cloud Browser, you save it as an endpoint, and you call it from Google Sheets, QuickBooks, GoHighLevel, Mailchimp, Zapier, Make, n8n, your own code.
+
+Examples you can build in a few minutes (none of them exists until you build it):
+
+| Endpoint you build | What it returns or does |
+|---|---|
+| `appointments-for-day` | appointments for a date with client, service, staff and price |
+| `lapsed-clients` | clients with no booking for the days you name, with their last service |
+| `sales-for-period` | sales, card fees, tips and refunds for a period |
+| `clients-export` | clients with contact details, birthday and notes |
+| `no-shows` | no-shows and late cancellations in a period, with the fee that applies |
+| `staff-totals` | services, product sales and tips per staff member for a period |
+| `add-client` | adds a client with phone, email and a note (writes only after you allow it) |
+
+Call it with your Cotlet API key, JSON in and JSON out:
+
+```bash
+curl -X POST https://cotlet.dev/api/v1/custom/appointments-for-day \
+  -H "Authorization: Bearer $COTLET_API_KEY" -H "Content-Type: application/json" -d '{}'
+```
+
+Limits: one call runs up to 90 seconds, writes wait for your consent, payments are blocked. Start here: https://cotlet.dev/app/custom-api/new?app=glossgenius
 
 ## Connect in 2 minutes
 
-Get your API key at https://cotlet.dev/app and export it as `COTLET_API_KEY`.
+Sign up at https://cotlet.dev, sign in to GlossGenius once in your Cloud Browser, then add Cotlet to your AI.
+
+### Claude
+
+Settings → Connectors → Add custom connector, paste `https://cotlet.dev/mcp/v1` and sign in with Cotlet.dev.
+
+### ChatGPT
+
+Open Plugins in ChatGPT, choose Create as a plugin, paste `https://cotlet.dev/mcp/v1` and sign in with Cotlet.dev. No API key needed.
 
 ### Claude Code
 
 ```bash
 claude mcp add --transport http cotlet https://cotlet.dev/mcp/v1 --header "Authorization: Bearer $COTLET_API_KEY"
 ```
-
-### ChatGPT
-
-Settings → Apps → add connector URL `https://cotlet.dev/mcp/v1`, then sign in with Cotlet.dev. No API key needed.
 
 ### Cursor
 
@@ -83,68 +120,50 @@ python3 glossgenius_agent.py tools     # list Cotlet.dev tools
 python3 glossgenius_agent.py serve     # start the stdio MCP server (same as no argument)
 ```
 
-## Questions from GlossGenius users
+## Questions from GlossGenius beauty pros
+**Does GlossGenius have an API or a Zapier app?**
 
-**Does GlossGenius have an API?**
+No. GlossGenius has no public API and no Zapier app (checked 23 Nov 2026). With Cotlet you build your own endpoints in your signed-in GlossGenius account and call them from Zapier, Make, n8n or Google Sheets.
 
-You don't need a GlossGenius API to automate your account. Cotlet.dev works in your own signed-in GlossGenius account directly, so your AI agent can book, reschedule and follow up with clients without an API key.
+**How do I connect GlossGenius to QuickBooks?**
 
-**How do I connect GlossGenius to ChatGPT?**
+GlossGenius's help center says it has no direct integration with accounting tools. Your AI downloads the month's sales, card fees, tips and expenses into one spreadsheet that your bookkeeper or QuickBooks import can take.
 
-Add Cotlet.dev as an app in ChatGPT (Settings → Apps, connector URL `https://cotlet.dev/mcp/v1`), sign in to GlossGenius once in your Cotlet.dev Cloud Browser, and ask ChatGPT in plain words. No code and no GlossGenius API key.
+**Is there an official GlossGenius MCP server or ChatGPT app?**
 
-**Is there a way to use Claude with GlossGenius?**
+No. GlossGenius's own AI tools work inside GlossGenius. Cotlet is an unofficial MCP server for the ChatGPT and Claude apps and any MCP client.
 
-Yes. In Claude Code run the one-line `claude mcp add` command above; in the Claude app add `https://cotlet.dev/mcp/v1` as a custom connector. Claude then works in your own GlossGenius account.
+**Can ChatGPT or Claude tell me which GlossGenius clients have not rebooked?**
 
-**Is there a GlossGenius MCP server?**
+Yes. Your AI reads your appointments and lists clients with no booking for the days you choose, with their last service, and drafts a message for each.
 
-We found no official GlossGenius app in ChatGPT's directory or connector in Claude's directory. Cotlet.dev is a hosted MCP server that works in GlossGenius for you, 24/7, with Claude, ChatGPT, Cursor, Codex, n8n, Make and Zapier.
+**How do I export my GlossGenius client list with notes?**
+
+GlossGenius's own export is a CSV without notes. Your AI reads each client's notes from the screens your login opens and adds them to the spreadsheet.
+
+**How do I send GlossGenius clients to GoHighLevel or Mailchimp?**
+
+Build an endpoint with Cotlet that returns new clients, and call it from GoHighLevel, Mailchimp, Zapier or Make on a schedule.
+
+**Can AI fill last-minute openings from my GlossGenius waitlist?**
+
+It lists waitlist clients who want the service in the open slot and drafts a text to the first one. Nothing goes out until you say yes.
+
+**How do I move my clients and calendar out of GlossGenius?**
+
+Your AI downloads clients, appointments, transactions and notes from the screens your login opens, so you keep everything when you switch.
 
 ## Find it on
 
-- [GlossGenius on Cotlet.dev](https://cotlet.dev/integrations/glossgenius-api-mcp-server?utm_source=github&utm_medium=readme&utm_campaign=glossgenius&utm_content=find)
+- [GlossGenius MCP server on Cotlet.dev](https://cotlet.dev/integrations/glossgenius-api-mcp-server?utm_source=github&utm_medium=readme&utm_campaign=glossgenius&utm_content=find)
+- [GlossGenius API with Cotlet](https://cotlet.dev/integrations/api/glossgenius?utm_source=github&utm_medium=readme&utm_campaign=glossgenius&utm_content=find)
+- [Does GlossGenius have an API or MCP server?](https://cotlet.dev/api-mcp-status/glossgenius?utm_source=github&utm_medium=readme&utm_campaign=glossgenius&utm_content=find)
 - [PyPI package glossgenius-mcp](https://pypi.org/project/glossgenius-mcp/)
-- [Odel](https://odel.app/modules/cotlet/glossgenius)
-- [mcpbeat](https://mcpbeat.com/mcp-servers/cotlet/glossgenius/)
-- [Step-by-step guide (PDF) on Internet Archive](https://archive.org/details/cotlet-connect-glossgenius-to-ai-agents-guide)
 
-## Also works with
+## More beauty and wellness apps on Cotlet
 
 - [Mangomint MCP](https://github.com/cotlet-connect/mangomint-mcp)
-- [Wanderlog MCP](https://github.com/cotlet-connect/wanderlog-mcp)
-- [SmugMug MCP](https://github.com/cotlet-connect/smugmug-mcp)
-- [Garmin Connect MCP](https://github.com/cotlet-connect/garmin-mcp)
-- [Housecall Pro MCP](https://github.com/cotlet-connect/housecall-pro-mcp)
-- [Medium MCP](https://github.com/cotlet-connect/medium-mcp)
-- [Crexi MCP](https://github.com/cotlet-connect/crexi-mcp)
-- [DistroKid MCP](https://github.com/cotlet-connect/distrokid-mcp)
-- [LinkedIn MCP](https://github.com/cotlet-connect/linkedin-mcp)
-- [EstimateOne MCP](https://github.com/cotlet-connect/estimateone-mcp)
-- [Google Search Console MCP](https://github.com/cotlet-connect/google-search-console-mcp)
-- [Lichess MCP](https://github.com/cotlet-connect/lichess-mcp)
-- [Strava MCP](https://github.com/cotlet-connect/strava-mcp)
-- [StreamElements MCP](https://github.com/cotlet-connect/streamelements-mcp)
-- [Meetup MCP](https://github.com/cotlet-connect/meetup-mcp)
-- [AccuRanker MCP](https://github.com/cotlet-connect/accuranker-mcp)
-- [GetYourGuide MCP](https://github.com/cotlet-connect/getyourguide-mcp)
-- [Idealista MCP](https://github.com/cotlet-connect/idealista-mcp)
-- [Riverside MCP](https://github.com/cotlet-connect/riverside-mcp)
-- [Udemy MCP](https://github.com/cotlet-connect/udemy-mcp)
-- [Faire MCP](https://github.com/cotlet-connect/faire-mcp)
-- [Buildertrend MCP](https://github.com/cotlet-connect/buildertrend-mcp)
 - [Fresha MCP](https://github.com/cotlet-connect/fresha-mcp)
+- [Squire MCP](https://github.com/cotlet-connect/squire-mcp)
+- [StyleSeat MCP](https://github.com/cotlet-connect/styleseat-mcp)
 - [Booksy MCP](https://github.com/cotlet-connect/booksy-mcp)
-- [BookingKoala MCP](https://github.com/cotlet-connect/bookingkoala-mcp)
-- [Milanote MCP](https://github.com/cotlet-connect/milanote-mcp)
-- [Partiful MCP](https://github.com/cotlet-connect/partiful-mcp)
-- [Contractor Foreman MCP](https://github.com/cotlet-connect/contractor-foreman-mcp)
-- [Pixieset MCP](https://github.com/cotlet-connect/pixieset-mcp)
-- [ZenMaid MCP](https://github.com/cotlet-connect/zenmaid-mcp)
-- [All apps connected through Cotlet.dev](https://github.com/cotlet-connect)
-
----
-
-More: https://cotlet.dev/integrations/glossgenius-api-mcp-server?utm_source=github&utm_medium=readme&utm_campaign=glossgenius
-
-Start free: https://cotlet.dev/signup?app=glossgenius&utm_source=github&utm_medium=readme&utm_campaign=glossgenius
