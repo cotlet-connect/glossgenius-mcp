@@ -120,6 +120,172 @@ python3 glossgenius_agent.py tools     # list Cotlet.dev tools
 python3 glossgenius_agent.py serve     # start the stdio MCP server (same as no argument)
 ```
 
+## What you can ask your AI to do in GlossGenius
+
+These are real jobs GlossGenius users asked about. Cotlet lets ChatGPT, Claude or any MCP client do them in your own signed-in GlossGenius account.
+
+### Accounting and tax
+
+#### How do I get my GlossGenius sales, card fees and expenses into QuickBooks without retyping them?
+
+Yes. GlossGenius says it has no accounting integration. With Cotlet, your agent reads the sales and expenses in your GlossGenius account and enters them in QuickBooks, both signed in in your Cloud Browser. Nothing is entered until you say yes.
+
+Ask your agent: "Take last month's GlossGenius sales, card fees and expenses and enter them in QuickBooks. Show me the list before you enter anything."
+
+As an API endpoint: Yes. Save the monthly read as an endpoint in Cotlet that returns sales and expenses as JSON, and call it from n8n, Make or Zapier on the first of the month.
+
+#### Can an AI agent pull the GlossGenius reports my accountant needs at month end and export my transactions for taxes?
+
+Yes. GlossGenius has Sales, Sales Tax, Transaction Detail and Expenses reports. With Cotlet, your agent opens your signed-in account, generates the ones you name for the month and saves them as files for your accountant.
+
+Ask your agent: "Generate the GlossGenius Sales, Sales Tax, Transaction Detail and Expenses reports for last month and save each as a file for my accountant."
+
+As an API endpoint: Yes. Save the month-end run as an endpoint in Cotlet and call it from n8n, Make or Zapier on the first of each month.
+
+#### Can AI check why my GlossGenius payout is late and write the support message for me?
+
+Partly. GlossGenius has a standard payment transfer schedule and instant payouts. With Cotlet, your agent reads your payouts and recent sales in the account, shows which payout is behind and drafts the message to GlossGenius support. You send it yourself.
+
+Ask your agent: "Check my GlossGenius payouts against the transfer schedule, tell me which one is late and draft a short message to support with the dates and amounts."
+
+#### How do I connect GlossGenius to Gusto or QuickBooks Payroll to pay my team on commission?
+
+Partly. GlossGenius has built-in payroll and a Commission Earnings report on Gold and Platinum. With Cotlet, your agent reads the report and enters each person's pay in Gusto or QuickBooks Payroll, signed in in the same Cloud Browser. Nothing is submitted until you say yes.
+
+Ask your agent: "Read this period's GlossGenius Commission Earnings report and fill each stylist's pay into Gusto. Stop before submitting."
+
+As an API endpoint: Yes. Save the commission read as an endpoint in Cotlet that returns pay per person as JSON, and pass it to your payroll tool from n8n or Make.
+
+#### How do I split payments and payroll between booth renters and commission stylists in one GlossGenius account?
+
+Partly. GlossGenius has payroll for 1099 and W2 staff and a Commission Earnings report. With Cotlet, your agent reads each person's sales from your signed-in account and works out the split for renters and commission stylists. It changes nothing in GlossGenius.
+
+Ask your agent: "From last month's GlossGenius sales, work out what each commission stylist earns and what each booth renter owes, with the numbers used."
+
+### Clients and rebooking
+
+#### Can ChatGPT or Claude read my GlossGenius sales and tell me which clients have not rebooked in 60 days?
+
+Yes. With Cotlet, ChatGPT or Claude reads your appointments and most valuable clients in the signed-in GlossGenius account and lists clients whose last visit was over 60 days ago with nothing booked, with their last service.
+
+Ask your agent: "List my GlossGenius clients whose last visit was more than 60 days ago and who have nothing booked, with their last service and spend."
+
+As an API endpoint: Yes. Save the lapsed-client list as an endpoint in Cotlet and call it every month from n8n, Make or Zapier.
+
+#### How do I automate review requests and rebooking reminders in GlossGenius?
+
+Partly. GlossGenius sends reminders, rebooking notifications and a Google review request with each receipt on its own. With Cotlet, your agent lists yesterday's finished clients and clients due for a rebook and drafts a personal note for each. Nothing is sent until you say yes.
+
+Ask your agent: "List yesterday's GlossGenius clients with a finished service and draft a short thank-you with a Google review request for each."
+
+As an API endpoint: Yes. Save the list as an endpoint in Cotlet and call it every evening from n8n, Make or Zapier.
+
+#### How do I connect GlossGenius to GoHighLevel so a Google review request goes out as soon as a client is checked out?
+
+Yes. GlossGenius has no API or Zapier app. With Cotlet, your agent reads today's checked-out clients in GlossGenius and adds them to GoHighLevel, both signed in in your Cloud Browser, so its review request starts. Nothing is added until you say yes.
+
+Ask your agent: "Add today's checked-out GlossGenius clients to GoHighLevel as contacts with name, phone and service, so the review request starts."
+
+As an API endpoint: Yes. Save the checked-out read as an endpoint in Cotlet and call it every hour from n8n or Make to push clients to GoHighLevel.
+
+#### Can AI manage my waitlist and fill last-minute openings in GlossGenius?
+
+Partly. GlossGenius has an automatic waitlist on the Gold plan. With Cotlet, your agent reads tomorrow's calendar, finds the gaps and drafts an offer to clients who want an earlier slot. Booking and sending wait until you say yes.
+
+Ask your agent: "Find tomorrow's open slots in my GlossGenius calendar and draft a short offer for clients who have asked for an earlier time."
+
+As an API endpoint: Yes. Save the gap check as an endpoint in Cotlet and call it every evening from n8n, Make or Zapier.
+
+#### Can an AI agent send the right GlossGenius intake and consent form to each new client before the first appointment?
+
+Partly. GlossGenius sends its Genius Form with intake questions and waivers after booking on its own. With Cotlet, your agent checks tomorrow's new clients, lists who has no form on file and drafts a reminder. Nothing is sent until you say yes.
+
+Ask your agent: "List tomorrow's new GlossGenius clients who have no completed intake or consent form and draft a short reminder for each."
+
+#### How do I export my full client list with notes from GlossGenius into a spreadsheet?
+
+Yes. GlossGenius's own export gives name, email, phone, birth date and banned status, and leaves out client notes. With Cotlet, your agent opens each client in your signed-in account, copies the notes and gives you one spreadsheet with everything.
+
+Ask your agent: "Export my GlossGenius clients with name, email, phone and client notes into one CSV file."
+
+As an API endpoint: Yes. Save the export as an endpoint in Cotlet and call it from n8n, Make or a script whenever you need a fresh copy.
+
+### Payments and no-shows
+
+#### Can an AI agent chase a no-show fee and retry the card for me when GlossGenius says insufficient funds?
+
+Partly. Cotlet does not charge cards, so the retry stays with you in GlossGenius. With Cotlet, your agent lists the no-shows and failed charges in your account and drafts a polite message to each client. Nothing is sent until you say yes.
+
+Ask your agent: "List my GlossGenius no-shows and failed card charges from the last 14 days and draft a polite message for each client."
+
+As an API endpoint: Yes. Save the list as an endpoint in Cotlet and call it every Monday from n8n, Make or Zapier.
+
+#### Can an AI agent write and send my text and email campaigns from GlossGenius to the right clients?
+
+Partly. GlossGenius has its own writing assistant and campaigns filtered by visit and purchase history, with text credits. With Cotlet, your agent builds the campaign in your signed-in account with the filter and wording you approve. Nothing is sent until you say yes.
+
+Ask your agent: "Draft a text campaign in GlossGenius for clients who visited in the last 90 days and have no booking. Show me the wording and the client count first."
+
+#### How do I get the list of clients who received a marketing campaign out of GlossGenius?
+
+Yes. GlossGenius lets you view a campaign's client list but has no export for it. With Cotlet, your agent opens the campaign in your signed-in account, reads the clients and gives you the list as a spreadsheet.
+
+Ask your agent: "Open my last GlossGenius text campaign, read the list of clients who received it and give me a CSV with name and phone."
+
+### Calendar and other tools
+
+#### Does GlossGenius have an API or a Zapier app? How can I send new clients and bookings to my CRM or a Google Sheet automatically?
+
+Yes. GlossGenius has no public API and no Zapier app. With Cotlet, your agent reads new clients and bookings in your signed-in account and adds them to your Google Sheet or CRM. Nothing is added until you say yes.
+
+Ask your agent: "Add this week's new GlossGenius clients and bookings to my Google Sheet, one row each with name, phone, service and date."
+
+As an API endpoint: Yes. Save the weekly read as an endpoint in Cotlet and call it every day from n8n, Make or Zapier to fill the sheet or your CRM.
+
+#### How do I keep GlossGenius and my Google or iPhone calendar in sync without double bookings?
+
+Partly. GlossGenius has two-way calendar sync under Settings > Preferences for Google, Outlook and iCal. With Cotlet, your agent compares your GlossGenius week with your Google Calendar and lists clashes and missing events. Nothing is changed until you say yes.
+
+Ask your agent: "Compare next week's GlossGenius appointments with my Google Calendar and list any double bookings or missing events."
+
+As an API endpoint: Yes. Save the comparison as an endpoint in Cotlet and call it every evening from n8n, Make or Zapier.
+
+#### How do I connect GlossGenius to Mailchimp or Klaviyo so I can send newsletters with real templates?
+
+Yes. GlossGenius has no Mailchimp or Klaviyo link. With Cotlet, your agent reads your clients and adds them to your Mailchimp or Klaviyo list, both signed in in your Cloud Browser. Nothing is added until you say yes.
+
+Ask your agent: "Add my GlossGenius clients created this month to my Mailchimp audience with name and email."
+
+As an API endpoint: Yes. Save the new-client read as an endpoint in Cotlet and call it every week from n8n, Make or Zapier to update the list.
+
+#### How do I connect an AI phone receptionist like Smith.ai to my GlossGenius calendar?
+
+Partly. GlossGenius sells its own Reception add-on that reads your calendar, services and policies. For Smith.ai, your agent with Cotlet can read your services, hours and policies in GlossGenius and enter them in Smith.ai's setup. Nothing is entered until you say yes.
+
+Ask your agent: "Read my GlossGenius services, prices, hours and cancellation policy and write them up so I can enter them in Smith.ai. Change nothing."
+
+### Moving data and stock
+
+#### How do I import my clients, services and past appointments from Vagaro or Square into GlossGenius without doing it by hand?
+
+Partly. GlossGenius's own team does a free data transfer of clients, services, products and appointments. With Cotlet, your agent can add the rest one by one in GlossGenius from your old system or export. Nothing is created until you say yes.
+
+Ask your agent: "Take the clients in this spreadsheet and add each to GlossGenius with phone and email. Show me the first five before you start."
+
+#### How do I move my calendar and clients out of GlossGenius to another booking app when I leave?
+
+Yes. GlossGenius exports clients as a CSV and its reports cover sales and appointments. With Cotlet, your agent saves them, adds the client notes and upcoming appointments, and enters them in your new booking app, both signed in in your Cloud Browser. Nothing is entered until you say yes.
+
+Ask your agent: "Save my GlossGenius clients with notes and my upcoming appointments as files, then show me what to add to my new booking app."
+
+#### How do I track color inventory and product use in GlossGenius and get reorder alerts?
+
+Partly. GlossGenius keeps product quantities under Product > Inventory and updates them with sales. With Cotlet, your agent reads the inventory and the Inventory report and lists products below the level you give it, so you know what to reorder.
+
+Ask your agent: "Read my GlossGenius inventory and list every product with fewer than 3 left, with last month's use."
+
+As an API endpoint: Yes. Save the stock check as an endpoint in Cotlet and call it every Friday from n8n, Make or Zapier to get the reorder list.
+
 ## Questions from GlossGenius beauty pros
 **Does GlossGenius have an API or a Zapier app?**
 
