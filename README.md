@@ -150,7 +150,7 @@ Ask your agent: "Check my GlossGenius payouts against the transfer schedule, tel
 
 #### How do I connect GlossGenius to Gusto or QuickBooks Payroll to pay my team on commission?
 
-Partly. GlossGenius has built-in payroll and a Commission Earnings report on Gold and Platinum. With Cotlet, your agent reads the report and enters each person's pay in Gusto or QuickBooks Payroll, signed in in the same Cloud Browser. Nothing is submitted until you say yes.
+Yes. GlossGenius has built-in payroll and a Commission Earnings report on Gold and Platinum. With Cotlet, an automation reads the report each pay period in the cloud and enters each person's pay in Gusto or QuickBooks Payroll, in the same Cloud Browser. Nothing is submitted until you say yes to the rule once. After that it runs on its own.
 
 Ask your agent: "Read this period's GlossGenius Commission Earnings report and fill each stylist's pay into Gusto. Stop before submitting."
 
@@ -174,7 +174,7 @@ As an API endpoint: Yes. Save the lapsed-client list as an endpoint in Cotlet an
 
 #### How do I automate review requests and rebooking reminders in GlossGenius?
 
-Partly. GlossGenius sends reminders, rebooking notifications and a Google review request with each receipt on its own. With Cotlet, your agent lists yesterday's finished clients and clients due for a rebook and drafts a personal note for each. Nothing is sent until you say yes.
+Yes. GlossGenius sends reminders, rebooking notifications and a Google review request with each receipt on its own. With Cotlet, an automation checks daily in the cloud and sends a personal note to yesterday's finished clients and clients due for a rebook. Nothing is sent until you say yes to the rule once. After that it runs on its own.
 
 Ask your agent: "List yesterday's GlossGenius clients with a finished service and draft a short thank-you with a Google review request for each."
 
@@ -190,7 +190,7 @@ As an API endpoint: Yes. Save the checked-out read as an endpoint in Cotlet and 
 
 #### Can AI manage my waitlist and fill last-minute openings in GlossGenius?
 
-Partly. GlossGenius has an automatic waitlist on the Gold plan. With Cotlet, your agent reads tomorrow's calendar, finds the gaps and drafts an offer to clients who want an earlier slot. Booking and sending wait until you say yes.
+Yes. GlossGenius has an automatic waitlist on the Gold plan. With Cotlet, an automation reads tomorrow's calendar every morning in the cloud, finds the gaps, sends an offer to clients who want an earlier slot and books those who accept. Nothing is sent until you say yes to the rule once. After that it runs on its own.
 
 Ask your agent: "Find tomorrow's open slots in my GlossGenius calendar and draft a short offer for clients who have asked for an earlier time."
 
@@ -198,7 +198,7 @@ As an API endpoint: Yes. Save the gap check as an endpoint in Cotlet and call it
 
 #### Can an AI agent send the right GlossGenius intake and consent form to each new client before the first appointment?
 
-Partly. GlossGenius sends its Genius Form with intake questions and waivers after booking on its own. With Cotlet, your agent checks tomorrow's new clients, lists who has no form on file and drafts a reminder. Nothing is sent until you say yes.
+Yes. GlossGenius sends its Genius Form with intake questions and waivers after booking on its own. With Cotlet, an automation checks tomorrow's new clients daily in the cloud, finds who has no form on file and sends the form with a reminder. Nothing is sent until you say yes to the rule once. After that it runs on its own.
 
 Ask your agent: "List tomorrow's new GlossGenius clients who have no completed intake or consent form and draft a short reminder for each."
 
@@ -214,7 +214,7 @@ As an API endpoint: Yes. Save the export as an endpoint in Cotlet and call it fr
 
 #### Can an AI agent chase a no-show fee and retry the card for me when GlossGenius says insufficient funds?
 
-Partly. Cotlet does not charge cards, so the retry stays with you in GlossGenius. With Cotlet, your agent lists the no-shows and failed charges in your account and drafts a polite message to each client. Nothing is sent until you say yes.
+Partly. Cotlet does not charge cards, so the retry stays with you in GlossGenius. With Cotlet, an automation checks every day in the cloud, finds the no-shows and failed charges in your account and sends a polite message to each client. Nothing is sent until you say yes to the rule once. After that it runs on its own.
 
 Ask your agent: "List my GlossGenius no-shows and failed card charges from the last 14 days and draft a polite message for each client."
 
@@ -222,7 +222,7 @@ As an API endpoint: Yes. Save the list as an endpoint in Cotlet and call it ever
 
 #### Can an AI agent write and send my text and email campaigns from GlossGenius to the right clients?
 
-Partly. GlossGenius has its own writing assistant and campaigns filtered by visit and purchase history, with text credits. With Cotlet, your agent builds the campaign in your signed-in account with the filter and wording you approve. Nothing is sent until you say yes.
+Yes. GlossGenius has its own writing assistant and campaigns filtered by visit and purchase history, with text credits. With Cotlet, your agent builds the campaign in your signed-in account and sends it with the filter and wording you approve. Nothing is sent until you say yes to the rule once. After that it runs on its own.
 
 Ask your agent: "Draft a text campaign in GlossGenius for clients who visited in the last 90 days and have no booking. Show me the wording and the client count first."
 
@@ -244,7 +244,7 @@ As an API endpoint: Yes. Save the weekly read as an endpoint in Cotlet and call 
 
 #### How do I keep GlossGenius and my Google or iPhone calendar in sync without double bookings?
 
-Partly. GlossGenius has two-way calendar sync under Settings > Preferences for Google, Outlook and iCal. With Cotlet, your agent compares your GlossGenius week with your Google Calendar and lists clashes and missing events. Nothing is changed until you say yes.
+Yes. GlossGenius has two-way calendar sync under Settings > Preferences for Google, Outlook and iCal. With Cotlet, an automation compares your GlossGenius week with your Google Calendar every hour in the cloud and fixes clashes and missing events. Nothing is changed until you say yes to the rule once. After that it runs on its own.
 
 Ask your agent: "Compare next week's GlossGenius appointments with my Google Calendar and list any double bookings or missing events."
 
@@ -268,7 +268,7 @@ Ask your agent: "Read my GlossGenius services, prices, hours and cancellation po
 
 #### How do I import my clients, services and past appointments from Vagaro or Square into GlossGenius without doing it by hand?
 
-Partly. GlossGenius's own team does a free data transfer of clients, services, products and appointments. With Cotlet, your agent can add the rest one by one in GlossGenius from your old system or export. Nothing is created until you say yes.
+Yes. GlossGenius's own team does a free data transfer of clients, services, products and appointments. With Cotlet, your agent adds the rest one by one in GlossGenius from your old system or export, then does the whole list on its own. Nothing is created until you say yes.
 
 Ask your agent: "Take the clients in this spreadsheet and add each to GlossGenius with phone and email. Show me the first five before you start."
 
