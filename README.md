@@ -144,7 +144,7 @@ As an API endpoint: Yes. Save the month-end run as an endpoint in Cotlet and cal
 
 #### Can AI check why my GlossGenius payout is late and write the support message for me?
 
-Partly. GlossGenius has a standard payment transfer schedule and instant payouts. With Cotlet, your agent reads your payouts and recent sales in the account, shows which payout is behind and drafts the message to GlossGenius support. You send it yourself.
+Yes. GlossGenius has a standard payment transfer schedule and instant payouts. With Cotlet, your agent reads your payouts and recent sales in the account, shows which payout is behind and drafts the message to GlossGenius support. You send it yourself.
 
 Ask your agent: "Check my GlossGenius payouts against the transfer schedule, tell me which one is late and draft a short message to support with the dates and amounts."
 
@@ -158,7 +158,7 @@ As an API endpoint: Yes. Save the commission read as an endpoint in Cotlet that 
 
 #### How do I split payments and payroll between booth renters and commission stylists in one GlossGenius account?
 
-Partly. GlossGenius has payroll for 1099 and W2 staff and a Commission Earnings report. With Cotlet, your agent reads each person's sales from your signed-in account and works out the split for renters and commission stylists. It changes nothing in GlossGenius.
+Yes. GlossGenius has payroll for 1099 and W2 staff and a Commission Earnings report. With Cotlet, your agent reads each person's sales from your signed-in account and works out the split for renters and commission stylists, as a table or Google Sheet. It changes nothing in GlossGenius.
 
 Ask your agent: "From last month's GlossGenius sales, work out what each commission stylist earns and what each booth renter owes, with the numbers used."
 
@@ -260,7 +260,7 @@ As an API endpoint: Yes. Save the new-client read as an endpoint in Cotlet and c
 
 #### How do I connect an AI phone receptionist like Smith.ai to my GlossGenius calendar?
 
-Partly. GlossGenius sells its own Reception add-on that reads your calendar, services and policies. For Smith.ai, your agent with Cotlet can read your services, hours and policies in GlossGenius and enter them in Smith.ai's setup. Nothing is entered until you say yes.
+Yes. GlossGenius sells its own Reception add-on that reads your calendar, services and policies. For Smith.ai, your agent with Cotlet can read your services, hours and policies in GlossGenius and enter them in Smith.ai's setup, signed in to both in the same browser. Nothing is entered until you say yes.
 
 Ask your agent: "Read my GlossGenius services, prices, hours and cancellation policy and write them up so I can enter them in Smith.ai. Change nothing."
 
@@ -280,7 +280,7 @@ Ask your agent: "Save my GlossGenius clients with notes and my upcoming appointm
 
 #### How do I track color inventory and product use in GlossGenius and get reorder alerts?
 
-Partly. GlossGenius keeps product quantities under Product > Inventory and updates them with sales. With Cotlet, your agent reads the inventory and the Inventory report and lists products below the level you give it, so you know what to reorder.
+Yes. GlossGenius keeps product quantities under Product > Inventory and updates them with sales. With Cotlet, your agent reads the inventory and the Inventory report and lists products below the level you give it, so you know what to reorder. An automation can send the list every Friday in the cloud.
 
 Ask your agent: "Read my GlossGenius inventory and list every product with fewer than 3 left, with last month's use."
 
